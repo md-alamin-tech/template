@@ -5,3 +5,72 @@
   padding: 32px !important;
   background: #ffffff !important;
 }
+
+
+
+
+
+======================/* Custom Squarespace Form Grid Fix */===========================
+
+/* 1. Turn field-list into a Flexbox row wrapper */
+.form-wrapper .field-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  gap: 16px 0 !important; /* Row gap: 16px, Column gap: controlled via width */
+}
+
+/* 2. Set EVERY field (divs & fieldsets) to 48% width so 2 sit side-by-side */
+.form-wrapper .field-list > div.form-item,
+.form-wrapper .field-list > fieldset.form-item {
+  width: 48% !important;
+  flex: 0 0 48% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+
+/* 3. Force ONLY Name and Textarea to stay 100% full width */
+.form-wrapper .field-list > fieldset.name,
+.form-wrapper .field-list > div.textarea {
+  width: 100% !important;
+  flex: 0 0 100% !important;
+}
+
+/* 4. Keep the checkbox / option wrapper below the email field contained */
+.form-wrapper .field-list .option {
+  width: 100% !important;
+}
+
+/* 5. Mobile responsiveness: stack everything vertically on smaller screens */
+@media (max-width: 640px) {
+  .form-wrapper .field-list > div.form-item,
+  .form-wrapper .field-list > fieldset.form-item {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+}
+
+
+
+
+
+================================================ Replace required ============================
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function replaceRequiredText() {
+    document.querySelectorAll('.description.required').forEach(function (el) {
+      if (el.textContent.trim() === '(required)') {
+        el.textContent = '*';
+        el.style.color = '#D70606';
+        el.style.fontWeight = '700';
+      }
+    });
+  }
+
+  replaceRequiredText();
+
+  // Re-apply whenever Squarespace/React updates the form (validation, re-renders, AJAX page loads)
+  var observer = new MutationObserver(replaceRequiredText);
+  observer.observe(document.body, { childList: true, subtree: true });
+});
+</script>
