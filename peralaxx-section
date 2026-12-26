@@ -25,3 +25,46 @@
   }
   
 }
+
+
+
+
+==============================/* Clip the fixed video to this section only */========================
+#video {
+  clip-path: inset(0);
+}
+
+/* Keep the video fixed while the page scrolls */
+#video .section-background video,
+#video .cv-yt {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  object-fit: cover !important;
+  transform: none !important;
+}
+
+/* Dark overlay above the video, below the content */
+#video .section-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* Normal scrolling on mobile */
+@media screen and (max-width: 767px) {
+  #video {
+    clip-path: none;
+  }
+
+  #video .section-background video,
+  #video .cv-yt {
+    position: absolute !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
