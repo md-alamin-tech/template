@@ -1,0 +1,65 @@
+.sqs-blockStatus,
+    .sqs-block .removed-script {
+        display: none !important;
+    }
+section[data-section-id="6b065b9037d16a0266a46c69"] .cv-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+section[data-section-id="6b065b9037d16a0266a46c69"] .cv-controls button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: #36B3A8;
+  color: #000000;
+  font-size: 16px;
+  cursor: pointer;
+}
+==================================
+
+<script>
+window.addEventListener('load', function () {
+  var tries = 0;
+  var timer = setInterval(function () {
+    var section = document.querySelector('section[data-section-id="6b065b9037d16a0266a46c69"]');
+    var video = section && section.querySelector('video');
+    tries++;
+    if (tries > 20) { clearInterval(timer); return; }
+    if (!video || section.querySelector('.cv-controls')) return;
+    clearInterval(timer);
+
+    section.style.position = 'relative';
+
+    var box = document.createElement('div');
+    box.className = 'cv-controls';
+    box.innerHTML =
+      '<button type="button" class="cv-play" aria-label="Pause">❚❚</button>' +
+      '<button type="button" class="cv-mute" aria-label="Unmute">🔇</button>';
+    section.appendChild(box);
+
+    var playBtn = box.querySelector('.cv-play');
+    var muteBtn = box.querySelector('.cv-mute');
+
+    playBtn.addEventListener('click', function () {
+      if (video.paused) {
+        video.play();
+        playBtn.textContent = '❚❚';
+      } else {
+        video.pause();
+        playBtn.textContent = '▶';
+      }
+    });
+
+    muteBtn.addEventListener('click', function () {
+      video.muted = !video.muted;
+      muteBtn.textContent = video.muted ? '🔇' : '🔊';
+    });
+  }, 500);
+});
+</script>
